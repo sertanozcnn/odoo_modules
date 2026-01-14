@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- 
+        QWeb Template for Taktikol Product Snippet
+        Premium Design inspired by Droggol Prime Electronics Theme
+    -->
+    <t t-name="website_custom_product_taktikol.product_cards">
+        <div class="taktikol-products-wrapper">
+            <!-- Header -->
+            <div class="container mb-4">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <h2 class="section-title text-uppercase fw-bold">
+                            <span class="d-inline-block pb-2 border-bottom border-primary border-3">
+                                <t t-esc="title"/>
+                            </span>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="container">
+                <div class="row g-4">
+                    <t t-foreach="products" t-as="product" t-key="product.id">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="taktikol-product-card h-100" t-att-data-product-id="product.id">
+                                
+                                <!-- Image Container -->
+                                <div class="product-img-container position-relative">
+                                    <!-- Product Badges -->
+                                    <div class="product-badges">
+                                        <!-- Discount Badge -->
+                                        <t t-if="product.has_discount">
+                                            <span class="badge badge-sale">
+                                                -<t t-esc="product.discount_percentage"/>%
+                                            </span>
+                                        </t>
+                                        <!-- Low Stock Warning (stok 10'dan az ise) -->
+                                        <t t-if="product.stock_qty and product.stock_qty &lt; 10 and product.stock_qty > 0">
+                                            <span class="badge badge-stock">
+                                                Son <t t-esc="product.stock_qty"/> adet!
+                                            </span>
+                                        </t>
+                                    </div>
+                                    
+                                    <!-- Action Buttons (Right side) -->
+                                    <div class="product-action-buttons">
+                                        <!-- Quick View -->
+                                        <button class="action-btn quick-view-btn" 
+                                                t-att-data-product-id="product.id"
+                                                title="Hızlı Görünüm">
+                                            <i class="fa fa-eye"></i>
+                                        </button>
+                                        
+                                        <!-- Compare - uses product.product ID -->
+                                        <button class="action-btn compare-btn o_add_compare" 
+                                                t-att-data-product-product-id="product.product_product_id"
+                                                t-att-data-product-template-id="product.id"
+                                                title="Karşılaştır">
+                                            <i class="fa fa-exchange"></i>
+                                        </button>
+                                        
+                                        <!-- Wishlist - uses product.product ID -->
+                                        <button class="action-btn wishlist-btn o_add_wishlist" 
+                                                t-att-data-product-product-id="product.product_product_id"
+                                                t-att-data-product-template-id="product.id"
+                                                title="Favorilere Ekle">
+                                            <i class="fa fa-heart-o"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Product Images -->
+                                    <a t-att-href="product.url" class="d-block w-100 h-100">
+                                        <img t-att-src="product.image_url" 
+                                             class="img-fluid product-img-primary"
+                                             t-att-alt="product.name"
+                                             loading="lazy"/>
+                                        <t t-if="product.image_secondary_url">
+                                            <img t-att-src="product.image_secondary_url" 
+                                                 class="img-fluid product-img-secondary"
+                                                 t-att-alt="product.name"
+                                                 loading="lazy"/>
+                                        </t>
+                                    </a>
+                                    
+                                    <!-- Add to Cart Button (appears on hover) -->
+                                    <div class="add-to-cart-hover">
+                                        <button class="add-to-cart-btn" 
+                                                t-att-data-product-id="product.product_product_id"
+                                                t-att-data-product-template-id="product.id"
+                                                t-att-data-product-type="product.type">
+                                            <i class="fa fa-shopping-cart"></i>
+                                            SEPETE EKLE
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Product Info -->
+                                <div class="card-body">
+                                    <!-- Category -->
+                                    <t t-if="product.category_name">
+                                        <p class="product-category mb-1">
+                                            <a t-att-href="product.category_url" class="text-muted text-decoration-none">
+                                                <t t-esc="product.category_name"/>
+                                            </a>
+                                        </p>
+                                    </t>
+                                    
+                                    <!-- Product Name -->
+                                    <h3 class="product-name">
+                                        <a t-att-href="product.url" class="text-decoration-none">
+                                            <t t-esc="product.name"/>
+                                        </a>
+                                    </h3>
+                                    
+                                    <!-- Color Variants (if available) -->
+                                    <t t-if="product.color_variants and product.color_variants.length > 0">
+                                        <div class="product-variants">
+                                            <t t-foreach="product.color_variants.slice(0, 5)" t-as="variant" t-key="variant.id">
+                                                <span class="variant-swatch" 
+                                                      t-att-style="'background-color: ' + (variant.html_color || '#ccc')"
+                                                      t-att-title="variant.name"
+                                                      t-att-data-image="variant.image_url || ''"
+                                                      t-att-data-variant-id="variant.variant_id || ''">
+                                                </span>
+                                            </t>
+                                            <t t-if="product.color_variants.length > 5">
+                                                <span class="variant-more text-muted small">
+                                                    +<t t-esc="product.color_variants.length - 5"/>
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    
+                                    <!-- Rating -->
+                                    <t t-if="product.rating_avg and product.rating_avg > 0">
+                                        <div class="product-rating mb-2">
+                                            <div class="o_website_rating_static" t-att-title="product.rating_avg">
+                                                <t t-set="fullStars" t-value="Math.floor(product.rating_avg)"/>
+                                                <t t-set="hasHalf" t-value="(product.rating_avg - fullStars) >= 0.5"/>
+                                                <t t-foreach="[1, 2, 3, 4, 5]" t-as="star" t-key="star">
+                                                    <i t-att-class="star &lt;= fullStars ? 'fa fa-star' : (star === fullStars + 1 and hasHalf ? 'fa fa-star-half-o' : 'fa fa-star text-black-25')"></i>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    
+                                    <!-- Price -->
+                                    <div class="product-price">
+                                        <span class="current-price">
+                                            <t t-esc="product.price"/>
+                                            <t t-esc="product.currency"/>
+                                        </span>
+                                        <t t-if="product.has_discount and product.old_price">
+                                            <span class="old-price">
+                                                <t t-esc="product.old_price"/>
+                                                <t t-esc="product.currency"/>
+                                            </span>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            
+            <!-- Loading State -->
+            <div class="loading-state text-center p-5" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Yükleniyor...</span>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state text-center p-5" style="display: none;">
+                <div class="alert alert-info">
+                    Ürün bulunamadı.
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- 
+        Carousel Template for Taktikol Product Snippet
+        Uses Swiper.js for responsive carousel
+    -->
+    <t t-name="website_custom_product_taktikol.product_carousel">
+        <div class="taktikol-products-wrapper taktikol-carousel-mode">
+            <!-- Header -->
+            <div class="container mb-4">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <h2 class="section-title text-uppercase fw-bold">
+                            <span class="d-inline-block pb-2 border-bottom border-primary border-3">
+                                <t t-esc="title"/>
+                            </span>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swiper Carousel -->
+            <div class="container position-relative">
+                <div class="swiper taktikol-swiper">
+                    <div class="swiper-wrapper">
+                        <t t-foreach="products" t-as="product" t-key="product.id">
+                            <div class="swiper-slide">
+                                <div class="taktikol-product-card h-100" t-att-data-product-id="product.id">
+                                    
+                                    <!-- Image Container -->
+                                    <div class="product-img-container position-relative">
+                                        <!-- Product Badges -->
+                                        <div class="product-badges">
+                                            <!-- Discount Badge -->
+                                            <t t-if="product.has_discount">
+                                                <span class="badge badge-sale">
+                                                    -<t t-esc="product.discount_percentage"/>%
+                                                </span>
+                                            </t>
+                                            <!-- Low Stock Warning (stok 10'dan az ise) -->
+                                            <t t-if="product.stock_qty and product.stock_qty &lt; 10 and product.stock_qty > 0">
+                                                <span class="badge badge-stock">
+                                                    Son <t t-esc="product.stock_qty"/> adet!
+                                                </span>
+                                            </t>
+                                        </div>
+                                        
+                                        <!-- Action Buttons (Right side) -->
+                                        <div class="product-action-buttons">
+                                            <button class="action-btn quick-view-btn" 
+                                                    t-att-data-product-id="product.id"
+                                                    title="Hızlı Görünüm">
+                                                <i class="fa fa-eye"></i>
+                                            </button>
+                                            
+                                            <button class="action-btn compare-btn o_add_compare" 
+                                                    t-att-data-product-product-id="product.product_product_id"
+                                                    t-att-data-product-template-id="product.id"
+                                                    title="Karşılaştır">
+                                                <i class="fa fa-exchange"></i>
+                                            </button>
+                                            
+                                            <button class="action-btn wishlist-btn o_add_wishlist" 
+                                                    t-att-data-product-product-id="product.product_product_id"
+                                                    t-att-data-product-template-id="product.id"
+                                                    title="Favorilere Ekle">
+                                                <i class="fa fa-heart-o"></i>
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Product Images -->
+                                        <a t-att-href="product.url" class="d-block w-100 h-100">
+                                            <img t-att-src="product.image_url" 
+                                                 class="img-fluid product-img-primary"
+                                                 t-att-alt="product.name"
+                                                 loading="lazy"/>
+                                        </a>
+                                        
+                                        <!-- Add to Cart Button -->
+                                        <div class="add-to-cart-hover">
+                                            <button class="add-to-cart-btn" 
+                                                    t-att-data-product-id="product.product_product_id"
+                                                    t-att-data-product-template-id="product.id"
+                                                    t-att-data-product-type="product.type">
+                                                <i class="fa fa-shopping-cart"></i>
+                                                SEPETE EKLE
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Product Info (same as grid) -->
+                                    <div class="card-body">
+                                        <!-- Category -->
+                                        <t t-if="product.category_name">
+                                            <p class="product-category mb-1">
+                                                <a t-att-href="product.category_url" class="text-muted text-decoration-none">
+                                                    <t t-esc="product.category_name"/>
+                                                </a>
+                                            </p>
+                                        </t>
+                                        
+                                        <!-- Product Name -->
+                                        <h3 class="product-name">
+                                            <a t-att-href="product.url" class="text-decoration-none">
+                                                <t t-esc="product.name"/>
+                                            </a>
+                                        </h3>
+                                        
+                                        <!-- Color Variants -->
+                                        <t t-if="product.color_variants and product.color_variants.length > 0">
+                                            <div class="product-variants">
+                                                <t t-foreach="product.color_variants.slice(0, 5)" t-as="variant" t-key="variant.id">
+                                                    <span class="variant-swatch" 
+                                                          t-att-style="'background-color: ' + (variant.html_color || '#ccc')"
+                                                          t-att-title="variant.name"
+                                                          t-att-data-image="variant.image_url || ''"
+                                                          t-att-data-variant-id="variant.variant_id || ''">
+                                                    </span>
+                                                </t>
+                                                <t t-if="product.color_variants.length > 5">
+                                                    <span class="variant-more text-muted small">
+                                                        +<t t-esc="product.color_variants.length - 5"/>
+                                                    </span>
+                                                </t>
+                                            </div>
+                                        </t>
+                                        
+                                        <!-- Rating -->
+                                        <t t-if="product.rating_avg and product.rating_avg > 0">
+                                            <div class="product-rating mb-2">
+                                                <div class="o_website_rating_static" t-att-title="product.rating_avg">
+                                                    <t t-set="fullStars" t-value="Math.floor(product.rating_avg)"/>
+                                                    <t t-set="hasHalf" t-value="(product.rating_avg - fullStars) >= 0.5"/>
+                                                    <t t-foreach="[1, 2, 3, 4, 5]" t-as="star" t-key="star">
+                                                        <i t-att-class="star &lt;= fullStars ? 'fa fa-star' : (star === fullStars + 1 and hasHalf ? 'fa fa-star-half-o' : 'fa fa-star text-black-25')"></i>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        
+                                        <!-- Price -->
+                                        <div class="product-price">
+                                            <span class="current-price">
+                                                <t t-esc="product.price"/>
+                                                <t t-esc="product.currency"/>
+                                            </span>
+                                            <t t-if="product.has_discount and product.old_price">
+                                                <span class="old-price">
+                                                    <t t-esc="product.old_price"/>
+                                                    <t t-esc="product.currency"/>
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

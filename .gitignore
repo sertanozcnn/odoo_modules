@@ -1,0 +1,8 @@
+# Ignore backup files
+*.rar
+*.zip
+*.pyc
+__pycache__/
+
+# Ignore disabled modules
+*_disabled/

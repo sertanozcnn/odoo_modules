@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    
+    <!-- 
+        CUSTOM HEADER - ODOO NATIVE YAPILARI KORUYARAK
+        
+        ÖNEMLİ: Bu template Odoo'nun header yapısını korur.
+        - Cart widget'ı (.o_wsale_my_cart) korunur
+        - Wishlist widget'ı (.o_wish_icon) korunur  
+        - User dropdown korunur (Apps olmadan)
+        - Mega menu yapısı korunur
+    -->
+    <template id="custom_header_polis" inherit_id="website.layout" name="Custom Header Polis" active="False" customize_show="True">
+        
+        <!-- Header'ı tamamen replace et (referans modül gibi) -->
+        <xpath expr="//header" position="replace">
+            <header id="top" data-anchor="true" data-name="Header" class="o_header_polis o_no_autohide_menu o_hoverable_dropdown">
+            
+            <!-- TOPBAR: Kırmızı Alan - Scroll edildiğinde kaybolacak -->
+            <div class="polis-topbar d-lg-block">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <!-- Sol: Sosyal İkonlar -->
+                        <div class="col-auto">
+                            <div class="oe_structure o_editable topbar-social">
+                                <a href="#" class="social-icon"><i class="fa fa-facebook"></i></a>
+                                <a href="#" class="social-icon"><i class="fa fa-instagram"></i></a>
+                                <a href="#" class="social-icon"><i class="fa fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                        <!-- Orta: Promosyon Yazısı -->
+                        <div class="col text-center">
+                            <div class="oe_structure o_editable">
+                                <span class="promo-text">2000₺ ve Üzeri Alışverişlerinizde Ücretsiz Kargo</span>
+                            </div>
+                        </div>
+                        <!-- Sağ: Telefon ve WhatsApp -->
+                        <div class="col-auto">
+                            <div class="oe_structure o_editable topbar-contact">
+                                <a href="tel:+902122797225" class="contact-item">
+                                    <i class="fa fa-phone"></i>
+                                    <span>0(212) 279 7225</span>
+                                </a>
+                                <a href="https://wa.me/905551234567" target="_blank" class="contact-item whatsapp-btn">
+                                    <i class="fa fa-whatsapp"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STICKY WRAPPER: Scroll edildiğinde sticky kalacak -->
+            <div class="polis-sticky-wrapper" id="polis_sticky_header">                   
+                <!-- MAIN HEADER -->
+                <div class="polis-main-header d-lg-block">
+                    <div class="container">
+                        <div class="row align-items-center gx-3">
+                            <!-- Sol: Logo -->
+                            <div class="col-auto">
+                                <a href="/" class="polis-logo navbar-brand">
+                                    <t t-call="website.placeholder_header_brand"/>
+                                </a>
+                            </div>
+                            
+                            <!-- Orta: Arama -->
+                            <div class="col">
+                                <div class="search-container">
+                                    <form method="get" action="/shop" class="polis-search-form d-flex align-items-center">
+                                        <input type="search" name="search" placeholder="Arama" class="search-input flex-grow-1"/>
+                                        <button type="submit" class="search-btn flex-shrink-0">
+                                            <i class="fa fa-search"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            
+                            <!-- Sağ: İkonlar - ODOO NATIVE -->
+                            <div class="col-auto">
+                                <div class="header-icons d-flex align-items-center gap-2">
+                                    
+                                    <!-- 1. WISHLIST - Odoo native template -->
+                                    <t t-if="is_view_active('website_sale_wishlist.add_to_wishlist')">
+                                        <t t-call="website_sale_wishlist.header_wishlist_link">
+                                            <t t-set="_icon" t-value="True"/>
+                                        </t>
+                                    </t>
+                                    
+                                    <!-- 2. CART - Odoo native template -->
+                                    <t t-call="website_sale.header_cart_link">
+                                        <t t-set="_icon" t-value="True"/>
+                                    </t>
+                                    
+                                    <!-- 3. PROFILE - Custom dropdown (Apps olmadan) -->
+                                    <t t-if="website.is_public_user()">
+                                        <a href="/web/login" class="header-icon-link d-flex align-items-center justify-content-center" aria-label="Giriş Yap">
+                                            <i class="fa fa-user-o"></i>
+                                        </a>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="dropdown">
+                                            <a href="#" class="header-icon-link d-flex align-items-center justify-content-center dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fa fa-user"></i>
+                                            </a>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li>
+                                                    <h6 class="dropdown-header">
+                                                        <t t-esc="request.env.user.name"/>
+                                                    </h6>
+                                                </li>
+                                                <li>
+                                                    <hr class="dropdown-divider"/>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="/my/home">
+                                                        <i class="fa fa-user fa-fw me-2"></i>My Account
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="/shop/cart">
+                                                        <i class="fa fa-shopping-cart fa-fw me-2"></i>Cart
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <hr class="dropdown-divider"/>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="/web/session/logout?redirect=/">
+                                                        <i class="fa fa-sign-out fa-fw me-2"></i>Logout
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEGA MENU NAVİGASYON - ODOO NATIVE STRUCTURE -->
+                <nav class="polis-mega-menu d-lg-block navbar" id="oe_main_menu_navbar">
+                    <div class="container">
+                        <!-- Odoo'nun beklediği navbar-nav class'ı ekliyoruz -->
+                        <ul role="menu" id="top_menu" class="top_menu nav navbar-nav o_menu_sections d-flex flex-row">
+                            <t t-foreach="website.menu_id.child_id" t-as="submenu">
+                                <t t-call="website.submenu">
+                                    <t t-set="item_class" t-valuef="nav-item"/>
+                                    <t t-set="link_class" t-valuef="nav-link"/>
+                                </t>
+                            </t>
+                        </ul>
+                    </div>
+                </nav>
+                
+            </div>
+            
+            <!-- KAYAN YAZI BANDI -->
+            <div class="polis-marquee-banner d-lg-block">
+                <div class="marquee-track">
+                    <div class="marquee-content">
+                        <span class="marquee-item"><i class="fa fa-truck"></i> 2000 TL ÜZERİ ÜCRETSİZ KARGO</span>
+                        <span class="marquee-item"><i class="fa fa-check-circle"></i> ORİJİNAL ÜRÜN GARANTİSİ</span>
+                        <span class="marquee-item"><i class="fa fa-credit-card"></i> HAVALE-EFT %5 İNDİRİM</span>
+                        <span class="marquee-item"><i class="fa fa-truck"></i> 2000 TL ÜZERİ ÜCRETSİZ KARGO</span>
+                        <span class="marquee-item"><i class="fa fa-check-circle"></i> ORİJİNAL ÜRÜN GARANTİSİ</span>
+                        <span class="marquee-item"><i class="fa fa-credit-card"></i> HAVALE-EFT %5 İNDİRİM</span>
+                    </div>
+                    <div class="marquee-content" aria-hidden="true">
+                        <span class="marquee-item"><i class="fa fa-truck"></i> 2000 TL ÜZERİ ÜCRETSİZ KARGO</span>
+                        <span class="marquee-item"><i class="fa fa-check-circle"></i> ORİJİNAL ÜRÜN GARANTİSİ</span>
+                        <span class="marquee-item"><i class="fa fa-credit-card"></i> HAVALE-EFT %5 İNDİRİM</span>
+                        <span class="marquee-item"><i class="fa fa-truck"></i> 2000 TL ÜZERİ ÜCRETSİZ KARGO</span>
+                        <span class="marquee-item"><i class="fa fa-check-circle"></i> ORİJİNAL ÜRÜN GARANTİSİ</span>
+                        <span class="marquee-item"><i class="fa fa-credit-card"></i> HAVALE-EFT %5 İNDİRİM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOBİL HEADER - ODOO NATIVE STRUCTURE -->
+            <nav class="polis-mobile-header d-block d-lg-none">
+                <div class="container">
+                    <div class="mobile-top-row">
+                        <a href="/" class="mobile-logo navbar-brand">
+                            <t t-call="website.placeholder_header_brand"/>
+                        </a>                           
+                        <div class="mobile-actions">
+                            <!-- Mobil Cart - Odoo native -->
+                            <t t-call="website_sale.header_cart_link">
+                                <t t-set="_icon" t-value="True"/>
+                            </t>
+                            
+                            <button class="mobile-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#top_menu_collapse_mobile" aria-label="Menü">
+                                <span class="hamburger-line"></span>
+                                <span class="hamburger-line"></span>
+                                <span class="hamburger-line"></span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-search-row">
+                        <form method="get" action="/shop" class="mobile-search-form d-flex align-items-center">
+                            <input type="search" name="search" placeholder="Ürün ara..." class="flex-grow-1"/>
+                            <button type="submit" class="flex-shrink-0"><i class="fa fa-search"></i></button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Mobil Offcanvas Menu -->
+                <div id="top_menu_collapse_mobile" class="offcanvas offcanvas-end">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">MENÜ</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="mobile-nav-list o_menu_sections" id="top_menu_mobile">
+                            <t t-foreach="website.menu_id.child_id" t-as="submenu">
+                                <t t-call="website.submenu">
+                                    <t t-set="item_class" t-valuef="mobile-nav-item nav-item"/>
+                                    <t t-set="link_class" t-valuef="mobile-nav-link nav-link"/>
+                                </t>
+                            </t>
+                        </ul>
+                        
+                        <div class="mobile-footer-info oe_structure o_editable">
+                            <a href="tel:+902122797225" class="mobile-contact-link">
+                                <i class="fa fa-phone"></i> 0(212) 279 7225
+                            </a>
+                            <a href="https://wa.me/905551234567" class="mobile-whatsapp-link">
+                                <i class="fa fa-whatsapp"></i> WhatsApp ile Ulaşın
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            </header>
+        </xpath>
+    </template>
+    
+</odoo>

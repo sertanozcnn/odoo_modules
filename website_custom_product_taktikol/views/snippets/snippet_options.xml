@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Snippet Customization Options -->
+    <template id="s_taktikol_products_options" inherit_id="website.snippet_options">
+        <xpath expr="." position="inside">
+            <div data-js="TaktikolProductOptions" 
+                 data-selector=".s_taktikol_products">
+                
+                <!-- Category Multi-Select -->
+                <we-select string="Kategoriler" 
+                           data-name="category_opt" 
+                           data-attribute-name="categoryIds"
+                           data-no-preview="true">
+                    <we-button data-select-data-attribute="" title="Tüm Kategoriler">
+                        Tüm Kategoriler
+                    </we-button>
+                    <!-- Categories will be populated dynamically via JS -->
+                </we-select>
+                
+                <!-- Sort By -->
+                <we-select string="Sıralama" 
+                           data-name="sort_opt" 
+                           data-attribute-name="sortBy"
+                           data-no-preview="true">
+                    <we-button data-select-data-attribute="newest" title="En Yeni">
+                        En Yeni
+                    </we-button>
+                    <we-button data-select-data-attribute="price_low" title="Fiyat: Düşük → Yüksek">
+                        Fiyat: Düşük → Yüksek
+                    </we-button>
+                    <we-button data-select-data-attribute="price_high" title="Fiyat: Yüksek → Düşük">
+                        Fiyat: Yüksek → Düşük
+                    </we-button>
+                    <we-button data-select-data-attribute="popular" title="Popüler">
+                        Popüler
+                    </we-button>
+                </we-select>
+                
+                <!-- Product Limit -->
+                <we-select string="Ürün Sayısı" 
+                           data-name="limit_opt" 
+                           data-attribute-name="limit"
+                           data-no-preview="true">
+                    <we-button data-select-data-attribute="4" title="4 Ürün">4</we-button>
+                    <we-button data-select-data-attribute="8" title="8 Ürün">8</we-button>
+                    <we-button data-select-data-attribute="12" title="12 Ürün">12</we-button>
+                    <we-button data-select-data-attribute="16" title="16 Ürün">16</we-button>
+                    <we-button data-select-data-attribute="24" title="24 Ürün">24</we-button>
+                </we-select>
+                
+                <!-- Display Mode (for future carousel implementation) -->
+                <we-select string="Görünüm" 
+                           data-name="display_mode_opt" 
+                           data-attribute-name="displayMode"
+                           data-no-preview="true">
+                    <we-button data-select-data-attribute="grid" title="Grid">Grid</we-button>
+                    <we-button data-select-data-attribute="carousel" title="Carousel">
+                        Carousel
+                    </we-button>
+                </we-select>
+            </div>
+        </xpath>
+    </template>
+</odoo>

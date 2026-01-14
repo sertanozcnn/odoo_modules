@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Snippet Template Definition -->
+    <template id="s_taktikol_products" name="Taktikol Ürün Vitrini">
+        <section class="s_taktikol_products pt-5 pb-5" 
+                 data-snippet="s_taktikol_products"
+                 data-name="Taktikol Ürün Vitrini"
+                 data-category-ids="" 
+                 data-sort-by="newest" 
+                 data-limit="12"
+                 data-display-mode="grid">
+            <div class="container">
+                <div class="taktikol-products-wrapper">
+                    <div class="taktikol-header">
+                        <div class="header-content">
+                            <h2 class="section-title">Öne Çıkan Ürünler</h2>
+                            <a href="/shop" class="view-all-btn">
+                                Tümünü Gör
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Products will be loaded dynamically via JavaScript -->
+                    <div class="alert alert-info text-center css_non_editable_mode_hidden" role="alert">
+                        <h5 class="alert-heading mb-2">🎯 Taktikol Ürün Vitrini</h5>
+                        <p class="mb-0">Site görüntülendiğinde ürünler otomatik yüklenecektir.</p>
+                        <small class="text-muted">Customize panelinden kategori, sıralama ve ürün sayısını ayarlayın.</small>
+                    </div>
+                    <div class="taktikol-products-grid"></div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Add Taktikol category to snippet groups -->
+    <template id="taktikol_snippet_group" inherit_id="website.snippets">
+        <xpath expr="//t[@id='installed_snippets_hook']" position="before">
+            <t snippet-group="taktikol" t-snippet="website.s_snippet_group" string="Taktikol"
+               t-thumbnail="/website_custom_product_taktikol/static/description/icon.png"/>
+        </xpath>
+    </template>
+
+    <!-- Register Snippet in snippet_structure with taktikol group -->
+    <template id="snippet_taktikol_products" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="website_custom_product_taktikol.s_taktikol_products" 
+               string="Ürün Vitrini"
+               t-thumbnail="/website_custom_product_taktikol/static/description/icon.png"
+               group="taktikol">
+                <keywords>product, ürün, dynamic, dinamik, shop, mağaza, catalog, katalog, taktikol, showcase, vitrin</keywords>
+            </t>
+        </xpath>
+    </template>
+</odoo>

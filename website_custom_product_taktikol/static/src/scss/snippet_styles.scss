@@ -1,0 +1,949 @@
+/* ==========================================================================
+   Taktikol Product Snippet Styles
+   Theme-agnostic design using CSS variables and Bootstrap 5
+   ========================================================================== */
+
+/* Base Variables - Uses Odoo theme CSS variables for theme compatibility */
+.s_taktikol_products {
+    --tkt-primary: var(--primary, var(--o-color-1, #7C3AED));
+    --tkt-secondary: var(--secondary, var(--o-color-2, #475569));
+    --tkt-success: var(--success, #10B981);
+    --tkt-danger: var(--danger, #EF4444);
+    --tkt-warning: var(--warning, #F59E0B);
+    --tkt-info: var(--info, #3B82F6);
+    --tkt-light: var(--light, #F8FAFC);
+    --tkt-dark: var(--dark, #1E293B);
+    --tkt-border-color: var(--border-color, rgba(0, 0, 0, 0.1));
+    --tkt-card-bg: var(--card-bg, #FFFFFF);
+    --tkt-body-bg: var(--body-bg, #F8FAFC);
+    --tkt-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --tkt-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --tkt-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --tkt-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --tkt-radius: 0.75rem;
+    --tkt-radius-sm: 0.5rem;
+    --tkt-radius-full: 9999px;
+}
+
+/* ==========================================================================
+   Section Header
+   ========================================================================== */
+.taktikol-products-wrapper {
+    .section-title {
+        font-weight: 700;
+        color: var(--tkt-dark);
+        margin-bottom: 2rem;
+        
+        span {
+            border-color: var(--tkt-primary) !important;
+        }
+    }
+}
+
+/* ==========================================================================
+   Product Card
+   ========================================================================== */
+.taktikol-product-card {
+    background: var(--tkt-card-bg);
+    border: 1px solid var(--tkt-border-color);
+    border-radius: var(--tkt-radius);
+    overflow: hidden;
+    transition: var(--tkt-transition);
+    box-shadow: var(--tkt-shadow);
+    position: relative;
+    
+    &:hover {
+        box-shadow: var(--tkt-shadow-hover);
+        transform: translateY(-4px);
+        
+        .product-action-buttons {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .add-to-cart-hover {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-img-secondary {
+            opacity: 1;
+        }
+        
+        .product-img-primary {
+            opacity: 0;
+        }
+    }
+}
+
+/* ==========================================================================
+   Product Image Container
+   ========================================================================== */
+.product-img-container {
+    position: relative;
+    overflow: hidden;
+    background: var(--tkt-light);
+    aspect-ratio: 1 / 1;
+    
+    img {
+        transition: var(--tkt-transition);
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+    
+    .product-img-primary,
+    .product-img-secondary {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .product-img-secondary {
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   Action Buttons (Right side - Vertical)
+   ========================================================================== */
+.product-action-buttons {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: var(--tkt-transition);
+    z-index: 10;
+    
+    .action-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--tkt-radius-full);
+        background: var(--tkt-card-bg);
+        border: 1px solid var(--tkt-border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--tkt-transition);
+        color: var(--tkt-secondary);
+        box-shadow: var(--tkt-shadow);
+        
+        &:hover {
+            background: var(--tkt-primary);
+            border-color: var(--tkt-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        &.active {
+            background: var(--tkt-danger);
+            border-color: var(--tkt-danger);
+            color: white;
+            
+            i, svg {
+                fill: currentColor;
+            }
+        }
+        
+        i, svg {
+            font-size: 1rem;
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+
+/* ==========================================================================
+   Product Badges
+   ========================================================================== */
+.product-badges {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 5;
+    
+    .badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.35rem 0.75rem;
+        border-radius: var(--tkt-radius-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .badge-sale {
+        background: var(--tkt-danger);
+        color: white;
+    }
+    
+    .badge-new {
+        background: var(--tkt-success);
+        color: white;
+    }
+    
+    .badge-stock {
+        background: var(--tkt-warning);
+        color: var(--tkt-dark);
+    }
+}
+
+/* ==========================================================================
+   Add to Cart Button (Bottom hover)
+   ========================================================================== */
+.add-to-cart-hover {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: var(--tkt-transition);
+    z-index: 10;
+    
+    .add-to-cart-btn {
+        width: 100%;
+        border: none;
+        border-radius: 0;
+        padding: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background: var(--tkt-primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: var(--tkt-transition);
+        
+        &:hover {
+            filter: brightness(1.1);
+        }
+        
+        &.loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        &.success {
+            background: var(--tkt-success);
+        }
+    }
+}
+
+/* ==========================================================================
+   Product Info Section
+   ========================================================================== */
+.card-body {
+    padding: 1rem;
+    
+    .product-category {
+        font-size: 0.75rem;
+        color: var(--tkt-secondary);
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+    }
+    
+    .product-name {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--tkt-dark);
+        line-height: 1.4;
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--tkt-transition);
+            
+            &:hover {
+                color: var(--tkt-primary);
+            }
+        }
+    }
+}
+
+/* ==========================================================================
+   Product Rating
+   ========================================================================== */
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+    
+    .star {
+        color: var(--tkt-warning);
+        
+        &-empty {
+            color: var(--tkt-border-color);
+        }
+        
+        &-half {
+            color: var(--tkt-warning);
+        }
+    }
+    
+    .rating-count {
+        font-size: 0.75rem;
+        color: var(--tkt-secondary);
+        margin-left: 0.25rem;
+    }
+}
+
+/* Odoo native rating style override */
+.o_website_rating_static {
+    display: flex;
+    gap: 2px;
+    
+    .fa-star {
+        color: var(--tkt-warning);
+    }
+    
+    .fa-star-half-o {
+        color: var(--tkt-warning);
+    }
+    
+    .text-black-25 {
+        color: rgba(0, 0, 0, 0.25) !important;
+    }
+}
+
+/* ==========================================================================
+   Product Variants/Colors
+   ========================================================================== */
+.product-variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+    
+    .variant-swatch {
+        width: 24px;
+        height: 24px;
+        border-radius: var(--tkt-radius-full);
+        border: 2px solid var(--tkt-border-color);
+        cursor: pointer;
+        transition: var(--tkt-transition);
+        background-size: cover;
+        background-position: center;
+        
+        &:hover,
+        &.active {
+            transform: scale(1.15);
+            border-color: var(--tkt-primary);
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+        }
+    }
+}
+
+/* ==========================================================================
+   Product Price
+   ========================================================================== */
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    
+    .current-price {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--tkt-primary);
+    }
+    
+    .old-price {
+        font-size: 0.9rem;
+        color: var(--tkt-secondary);
+        text-decoration: line-through;
+    }
+    
+    .discount-percentage {
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: var(--tkt-danger);
+        color: white;
+        padding: 0.15rem 0.5rem;
+        border-radius: var(--tkt-radius-sm);
+    }
+}
+
+/* ==========================================================================
+   Quick View Modal
+   ========================================================================== */
+.taktikol-quick-view-modal {
+    .modal-content {
+        border: none;
+        border-radius: var(--tkt-radius);
+        overflow: hidden;
+        box-shadow: var(--tkt-shadow-lg);
+    }
+    
+    .modal-header {
+        border-bottom: none;
+        padding: 1rem 1.5rem;
+        
+        .btn-close {
+            opacity: 0.5;
+            
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+    
+    .modal-body {
+        padding: 0 1.5rem 2rem;
+    }
+    
+    .quick-view-image-container {
+        position: relative;
+        border-radius: var(--tkt-radius-sm);
+        overflow: hidden;
+        background: var(--tkt-light);
+        
+        img {
+            width: 100%;
+            height: auto;
+        }
+    }
+    
+    .quick-view-badges {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .product-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--tkt-dark);
+        margin-bottom: 1rem;
+    }
+    
+    .product-price-section {
+        .old-price-large {
+            font-size: 1rem;
+            color: var(--tkt-secondary);
+            text-decoration: line-through;
+        }
+        
+        .current-price-large {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--tkt-dark);
+            
+            &.discounted {
+                color: var(--tkt-danger);
+            }
+        }
+    }
+    
+    .quantity-input-group {
+        max-width: 150px;
+        
+        .qty-btn {
+            border-color: var(--tkt-border-color);
+            color: var(--tkt-secondary);
+            
+            &:hover {
+                background: var(--tkt-light);
+            }
+        }
+        
+        .qty-input {
+            border-color: var(--tkt-border-color);
+            font-weight: 600;
+        }
+    }
+    
+    .quick-view-actions {
+        .btn-primary {
+            background: var(--tkt-primary);
+            border-color: var(--tkt-primary);
+            
+            &:hover {
+                filter: brightness(1.1);
+            }
+        }
+    }
+}
+
+/* ==========================================================================
+   Snackbar Notification (Top-Right Premium Design)
+   ========================================================================== */
+.taktikol-snackbar {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    transform: translateX(120%);
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 
+        0 20px 40px -10px rgba(0, 0, 0, 0.15),
+        0 8px 16px -8px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(0, 0, 0, 0.04);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 360px;
+    max-width: 440px;
+    z-index: 99999;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    &.show {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .snackbar-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.4rem;
+        
+        &.success {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #16a34a;
+            
+            i::before {
+                content: "\f00c"; // Check icon
+            }
+        }
+        
+        &.info {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            color: #0284c7;
+        }
+        
+        &.error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #dc2626;
+        }
+        
+        &.warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #d97706;
+        }
+    }
+    
+    .snackbar-content {
+        flex: 1;
+        min-width: 0;
+        
+        .snackbar-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .snackbar-message {
+            font-size: 0.875rem;
+            color: #64748b;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+    }
+    
+    .snackbar-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        text-align: right;
+        flex-shrink: 0;
+        
+        .snackbar-btn {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.4rem 0.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            
+            &.view-btn {
+                color: #7c3aed;
+                background: rgba(124, 58, 237, 0.08);
+                
+                &:hover {
+                    background: rgba(124, 58, 237, 0.15);
+                    transform: translateY(-1px);
+                }
+            }
+            
+            &.close-btn {
+                color: #94a3b8;
+                
+                &:hover {
+                    color: #475569;
+                    background: rgba(0, 0, 0, 0.05);
+                }
+            }
+        }
+    }
+}
+
+/* Old notification style - toast */
+.taktikol-notification {
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 9999;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================================================
+   Loading & Empty States
+   ========================================================================== */
+.loading-state {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    .spinner-border {
+        width: 3rem;
+        height: 3rem;
+        color: var(--tkt-primary);
+    }
+}
+
+.empty-state {
+    min-height: 200px;
+    
+    .alert {
+        border-radius: var(--tkt-radius);
+    }
+}
+
+/* ==========================================================================
+   Responsive Grid
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+    .taktikol-product-card {
+        .product-action-buttons {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .taktikol-product-card {
+        .product-action-buttons {
+            top: 0.5rem;
+            right: 0.5rem;
+            
+            .action-btn {
+                width: 36px;
+                height: 36px;
+            }
+        }
+        
+        .add-to-cart-hover {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .add-to-cart-btn {
+            padding: 0.75rem;
+            font-size: 0.875rem;
+        }
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+        
+        .product-name {
+            font-size: 0.9rem;
+        }
+        
+        .current-price {
+            font-size: 1.1rem;
+        }
+    }
+    
+    .taktikol-snackbar {
+        top: 1rem;
+        right: 1rem;
+        left: 1rem;
+        min-width: auto;
+        max-width: none;
+        transform: translateX(0) translateY(-120%);
+        
+        &.show {
+            transform: translateX(0) translateY(0);
+        }
+    }
+}
+
+/* ==========================================================================
+   Carousel Mode (when using Swiper)
+   ========================================================================== */
+.taktikol-carousel {
+    position: relative;
+    
+    .swiper-wrapper {
+        padding: 1rem 0 2rem;
+    }
+    
+    .swiper-slide {
+        height: auto;
+    }
+    
+    .swiper-pagination {
+        bottom: 0;
+        
+        .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background: var(--tkt-border-color);
+            opacity: 1;
+            transition: var(--tkt-transition);
+            
+            &-active {
+                background: var(--tkt-primary);
+                width: 24px;
+                border-radius: 5px;
+            }
+        }
+    }
+    
+    .swiper-button-prev,
+    .swiper-button-next {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--tkt-radius-full);
+        background: var(--tkt-card-bg);
+        box-shadow: var(--tkt-shadow);
+        color: var(--tkt-dark);
+        
+        &::after {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        &:hover {
+            background: var(--tkt-primary);
+            color: white;
+        }
+    }
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .taktikol-product-card,
+    .product-action-buttons,
+    .add-to-cart-hover,
+    .action-btn,
+    .taktikol-snackbar {
+        transition: none;
+    }
+}
+
+/* Focus visible styles */
+.action-btn:focus-visible,
+.add-to-cart-btn:focus-visible,
+.variant-swatch:focus-visible {
+    outline: 2px solid var(--tkt-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Swiper Carousel Mode
+   ========================================================================== */
+.taktikol-carousel-mode {
+    overflow: hidden;
+    
+    .container {
+        position: relative;
+        overflow: visible; // Allow arrows to show outside
+    }
+    
+    .taktikol-swiper {
+        padding: 1rem 0 3rem;
+        overflow: hidden;
+        width: 100%;
+        max-width: 100%;
+        
+        .swiper-wrapper {
+            align-items: stretch;
+        }
+        
+        .swiper-slide {
+            height: auto;
+            width: auto;
+            flex-shrink: 0;
+            
+            .taktikol-product-card {
+                height: 100%;
+            }
+        }
+    }
+    
+    /* Navigation Arrows - must be positioned relative to .taktikol-swiper */
+    .taktikol-swiper {
+        position: relative !important;
+    }
+    
+    .swiper-button-prev,
+    .swiper-button-next {
+        position: absolute !important;
+        width: 44px;
+        height: 44px;
+        background: var(--tkt-card-bg);
+        border-radius: 50%;
+        box-shadow: var(--tkt-shadow);
+        transition: var(--tkt-transition);
+        z-index: 100 !important;
+        top: 35% !important;
+        margin-top: 0 !important;
+        
+        &::after {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--tkt-dark);
+        }
+        
+        &:hover {
+            background: var(--tkt-primary);
+            box-shadow: var(--tkt-shadow-lg);
+            
+            &::after {
+                color: #fff;
+            }
+        }
+        
+        &.swiper-button-disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            
+            &:hover {
+                background: var(--tkt-card-bg);
+                
+                &::after {
+                    color: var(--tkt-dark);
+                }
+            }
+        }
+    }
+    
+    .swiper-button-prev {
+        left: 10px !important;
+    }
+    
+    .swiper-button-next {
+        right: 10px !important;
+    }
+    
+    /* Pagination */
+    .swiper-pagination {
+        bottom: 0;
+        
+        .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background: var(--tkt-secondary);
+            opacity: 0.3;
+            transition: var(--tkt-transition);
+            
+            &-active {
+                opacity: 1;
+                background: var(--tkt-primary);
+                width: 24px;
+                border-radius: 5px;
+            }
+        }
+    }
+    
+    /* Container spacing for arrows */
+    .container {
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+    }
+}
+
+/* Responsive adjustments for carousel */
+@media (max-width: 991.98px) {
+    .taktikol-carousel-mode {
+        .swiper-button-prev,
+        .swiper-button-next {
+            width: 36px;
+            height: 36px;
+            
+            &::after {
+                font-size: 0.85rem;
+            }
+        }
+        
+        .swiper-button-prev {
+            left: -18px;
+        }
+        
+        .swiper-button-next {
+            right: -18px;
+        }
+        
+        .container {
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .taktikol-carousel-mode {
+        .swiper-button-prev,
+        .swiper-button-next {
+            display: none;
+        }
+        
+        .container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        .taktikol-swiper {
+            padding: 0.5rem 0 2.5rem;
+        }
+    }
+}

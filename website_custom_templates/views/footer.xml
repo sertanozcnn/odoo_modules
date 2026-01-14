@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    
+    <!-- TAMAMEN ÖZEL FOOTER - TaktikOL Tasarımı -->
+    <template id="custom_footer" inherit_id="website.layout" name="Custom Footer" active="False" customize_show="True">
+        <xpath expr="//footer" position="replace">
+            <footer class="o_footer_custom bg-black text-white">
+                
+                <!-- Ana Footer İçerik -->
+                <div class="o_footer_main py-5">
+                    <div class="container">
+                        <div class="row gy-4 gy-lg-0">
+                            
+                            <!-- Kolon 1: Şirket Ünvanı, Logo ve Bilgi -->
+                            <div class="col-lg-4 col-md-6">
+                                <!-- Logo Üstünde Şirket Adı -->
+                                <div class="o_footer_brand mb-4">
+                                    <!-- Logo - Beyaz Filtreli -->
+                                    <div class="footer-logo-wrapper mb-3" style="filter: brightness(0) invert(1); display: inline-block;">
+                                        <t t-call="website.placeholder_header_brand"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- Şirket Ünvanı -->
+                                <div class="o_footer_company_name oe_structure o_editable mb-3">
+                                    <h6 class="text-white mb-2 fw-bold">Medicom Bilişim Medya Eğt. ve İnt. Hiz. Paz. San. ve Tic. Ltd.</h6>
+                                </div>
+                                
+                                <!-- Şirket Açıklaması -->
+                                <div class="o_footer_company_info oe_structure o_editable">
+                                    <p class="text-muted mb-3 pe-lg-5">
+                                        Müşteri memnuniyeti odaklı hizmet anlayışımızla, kaliteli ürünler ve güvenilir alışveriş deneyimi sunuyoruz.
+                                    </p>
+                                </div>
+                                
+                                <!-- Sosyal Medya -->
+                                <div class="o_footer_social mt-4">
+                                    <a href="#" class="btn btn-sm btn-outline-light rounded-circle me-2" aria-label="Facebook">
+                                        <i class="fa fa-facebook"/>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-light rounded-circle me-2" aria-label="Twitter">
+                                        <i class="fa fa-twitter"/>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-light rounded-circle me-2" aria-label="Instagram">
+                                        <i class="fa fa-instagram"/>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-light rounded-circle" aria-label="YouTube">
+                                        <i class="fa fa-youtube"/>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Kolon 2: Bağlantılar 1 -->
+                            <div class="col-lg-2 col-md-6 col-6">
+                                <div class="oe_structure o_editable">
+                                    <h5 class="o_footer_title text-white fw-bold mb-4">Kurumsal</h5>
+                                    <ul class="list-unstyled o_footer_links">
+                                        <li class="mb-2"><a href="/" class="text-muted text-decoration-none">Anasayfa</a></li>
+                                        <li class="mb-2"><a href="/about-us" class="text-muted text-decoration-none">Hakkımızda</a></li>
+                                        <li class="mb-2"><a href="/contactus" class="text-muted text-decoration-none">İletişim</a></li>
+                                        <li class="mb-2"><a href="/blog" class="text-muted text-decoration-none">Blog</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Kolon 3: Bağlantılar 2 -->
+                            <div class="col-lg-2 col-md-6 col-6">
+                                <div class="oe_structure o_editable">
+                                    <h5 class="o_footer_title text-white fw-bold mb-4">Alışveriş</h5>
+                                    <ul class="list-unstyled o_footer_links">
+                                        <li class="mb-2"><a href="/shop" class="text-muted text-decoration-none">Tüm Ürünler</a></li>
+                                        <li class="mb-2"><a href="/shop/category" class="text-muted text-decoration-none">Kategoriler</a></li>
+                                        <li class="mb-2"><a href="/shop/cart" class="text-muted text-decoration-none">Sepetim</a></li>
+                                        <li class="mb-2"><a href="/shop/wishlist" class="text-muted text-decoration-none">Favorilerim</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Kolon 4: Adres ve İletişim -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="oe_structure o_editable">
+                                    <h5 class="o_footer_title text-white fw-bold mb-4">İletişim</h5>
+                                    <ul class="list-unstyled o_footer_contact">
+                                        <li class="mb-3 d-flex align-items-start">
+                                            <i class="fa fa-map-marker text-muted me-3 mt-1 flex-shrink-0"/>
+                                            <span class="text-muted">Perpa Ticaret Merkezi B Blok Kat:12 No:2134 Şişli / İstanbul</span>
+                                        </li>
+                                        <li class="mb-3 d-flex align-items-center">
+                                            <i class="fa fa-phone text-muted me-3 flex-shrink-0"/>
+                                            <a href="tel:+902126525796" class="text-muted text-decoration-none">0 552 652 57 96</a>
+                                        </li>
+                                        <li class="mb-3 d-flex align-items-center">
+                                            <i class="fa fa-envelope text-muted me-3 flex-shrink-0"/>
+                                            <a href="mailto:siparis@taktikol.com" class="text-muted text-decoration-none">siparis@taktikol.com</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Snippet Ekleme Alanı -->
+                <div class="oe_structure"/>
+                
+                <!-- Copyright Bar -->
+                <div class="o_footer_copyright bg-black border-top border-secondary py-3">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-12 text-center">
+                                <div class="oe_structure o_editable">
+                                    <p class="text-muted mb-0 small">
+                                        Taktikol © 2025 - Tüm Hakları Saklıdır.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </footer>
+        </xpath>
+    </template>
+    
+</odoo>
