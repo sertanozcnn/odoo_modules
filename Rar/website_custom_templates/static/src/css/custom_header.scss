@@ -1,0 +1,2275 @@
+/* ==========================================
+   POLİSSEPETİ HEADER - MODERN TASARIM
+   Odoo 18 Uyumlu - Cart/Wishlist Korunmuş
+   ========================================== */
+
+/* RENK PALETİ */
+$brand-red: #e63946 !default;
+$brand-red-dark: #c1121f !default;
+$brand-gold: #f4a261 !default;
+$text-dark: #1d3557 !default;
+$text-muted: #6c757d !default;
+$border-color: #e9ecef !default;
+$bg-dark: #1a1a2e !default;
+$bg-light: #f8f9fa !default;
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08) !default;
+$shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12) !default;
+$shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.15) !default;
+
+/* ==========================================
+   GLOBAL - TÜM LİNK ALT ÇİZGİLERİNİ KALDIR
+   ========================================== */
+
+.o_header_polis,
+.o_custom_header_simple {
+  a,
+  a:link,
+  a:visited,
+  a:hover,
+  a:focus,
+  a:active {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+
+  // Odoo native cart ve wishlist linkleri için özel stil
+  .o_wsale_my_cart a,
+  .o_wish_icon a,
+  .header-icon-link,
+  .nav-link,
+  .dropdown-item,
+  .dropdown-toggle {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+
+    &:hover,
+    &:focus,
+    &:active {
+      text-decoration: none !important;
+      border-bottom: none !important;
+      box-shadow: none !important;
+    }
+  }
+
+  // Topbar linkleri için underline kaldır
+  .topbar-social a,
+  .topbar-contact a,
+  .social-icon,
+  .contact-item {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+
+    &:hover,
+    &:focus,
+    &:active {
+      text-decoration: none !important;
+      border-bottom: none !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* ==========================================
+   GENEL AYARLAR
+   ========================================== */
+.o_header_polis {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  overflow: visible !important;
+  box-shadow: $shadow-sm;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  // CRITICAL: List marker reset - wishlist nokta düzeltmesi
+  ul,
+  ol,
+  li {
+    list-style: none !important;
+    list-style-type: none !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  li::marker {
+    content: none !important;
+    display: none !important;
+    font-size: 0 !important;
+    color: transparent !important;
+  }
+
+  li::before {
+    content: none !important;
+  }
+
+  // Wishlist li özel düzeltme
+  li.o_wsale_my_wish,
+  .o_wsale_my_wish {
+    list-style: none !important;
+    list-style-type: none !important;
+
+    &::marker {
+      content: none !important;
+      display: none !important;
+    }
+
+    &::before {
+      content: none !important;
+      display: none !important;
+    }
+  }
+}
+
+/* ==========================================
+   1. TOPBAR - Kırmızı Alan
+   ========================================== */
+.polis-topbar {
+  background: linear-gradient(
+    135deg,
+    $brand-red 0%,
+    $brand-red-dark 100%
+  ) !important;
+  color: white !important;
+  padding: 12px 0 !important;
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 1031;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+  }
+
+  .container {
+    max-width: 100% !important;
+  }
+
+  .row {
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    gap: 20px !important;
+  }
+
+  .col-auto:first-child {
+    justify-self: start;
+  }
+
+  .col {
+    justify-self: center !important;
+    text-align: center !important;
+  }
+
+  .col-auto:last-child {
+    justify-self: end;
+  }
+
+  .promo-text {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    &::before,
+    &::after {
+      content: "✦";
+      opacity: 0.5;
+      font-size: 0.7rem;
+    }
+  }
+
+  .topbar-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .social-icon {
+      color: white;
+      font-size: 1rem;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none !important;
+      border: none !important;
+      box-shadow: none !important;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+        text-decoration: none !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  .topbar-contact {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    .contact-item {
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      text-decoration: none !important;
+      border: none !important;
+      box-shadow: none !important;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background: rgba(255, 255, 255, 0.15);
+        text-decoration: none !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      i {
+        font-size: 0.95rem;
+      }
+    }
+
+    .whatsapp-btn {
+      background: rgba(37, 211, 102, 0.2);
+
+      &:hover,
+      &:focus,
+      &:active {
+        background: #25d366 !important;
+        color: white !important;
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      }
+    }
+  }
+}
+
+/* ==========================================
+   2. STICKY WRAPPER
+   ========================================== */
+.polis-sticky-wrapper {
+  position: relative;
+  background: white;
+  z-index: 1030;
+  width: 100%;
+
+  &.is-fixed {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.sticky-placeholder {
+  width: 100%;
+}
+
+/* ==========================================
+   3. MAIN HEADER
+   ========================================== */
+.polis-main-header {
+  background: white;
+  padding: 18px 0;
+  border-bottom: 1px solid $border-color;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $brand-red, $brand-gold, $brand-red);
+    background-size: 200% 100%;
+    animation: gradientMove 3s linear infinite;
+  }
+
+  @keyframes gradientMove {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  .container > .row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+
+    > [class*="col"] {
+      display: flex !important;
+      align-items: center !important;
+    }
+  }
+
+  .polis-logo {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    img,
+    .img,
+    .img-fluid,
+    [data-oe-expression],
+    .o_not_editable img,
+    .o_editable img {
+      height: auto !important;
+      width: auto !important;
+      max-height: 65px;
+      max-width: 280px;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  .navbar-brand.logo img,
+  &.navbar-brand.logo img,
+  .polis-logo.navbar-brand img,
+  .polis-logo img {
+    height: 4.5rem !important;
+    width: auto !important;
+    max-height: none !important;
+  }
+}
+
+/* ARAMA KUTUSU - MODERN TASARIM - HİZALI */
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.polis-search-form {
+  display: flex !important;
+  align-items: center !important;
+  width: 100%;
+  max-width: 500px;
+  height: 48px;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  overflow: hidden;
+  background: $bg-light;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    background: white;
+    border-color: $brand-red;
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.1);
+  }
+
+  .search-input {
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 24px !important;
+    font-size: 0.95rem;
+    background: transparent !important;
+    color: $text-dark;
+    line-height: 48px !important;
+
+    &::placeholder {
+      color: #adb5bd;
+    }
+  }
+
+  .search-btn {
+    width: 54px !important;
+    height: 100% !important;
+    min-height: 48px !important;
+    background: linear-gradient(135deg, $brand-red 0%, $brand-red-dark 100%);
+    border: none;
+    color: white;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    border-radius: 22px;
+
+    i {
+      font-size: 1.1rem;
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, $brand-red-dark 0%, $brand-red 100%);
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+/* HEADER İKONLARI - ODOO NATIVE WIDGET'LAR KORUNMUŞ - ORTALI */
+.header-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  // Odoo'nun cart ve wishlist link stillerini koru ve ortalı yap
+  .o_wsale_my_cart,
+  .o_wish_icon,
+  a[href*="/shop/cart"],
+  a[href*="/shop/wishlist"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 50% !important;
+    background: $bg-light !important;
+    color: $text-dark !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: rgba($brand-red, 0.1) !important;
+      color: $brand-red !important;
+      transform: translateY(-2px);
+      text-decoration: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    i,
+    .fa {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 1.3rem !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+    }
+
+    // Badge stilleri - Odoo'nun my_cart_quantity sınıfını koru
+    .my_cart_quantity,
+    .badge,
+    .oe_cart_badge {
+      position: absolute !important;
+      top: -4px !important;
+      right: -4px !important;
+      background: linear-gradient(
+        135deg,
+        $brand-red 0%,
+        $brand-red-dark 100%
+      ) !important;
+      color: white !important;
+      font-size: 0.65rem !important;
+      font-weight: 700 !important;
+      min-width: 20px !important;
+      height: 20px !important;
+      padding: 0 6px !important;
+      border-radius: 10px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      border: 2px solid white !important;
+      box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4) !important;
+      animation: pulse 2s infinite;
+    }
+
+    // Wishlist counter'ı - nokta yerine düzgün badge göster
+    .my_wish_quantity {
+      position: absolute !important;
+      top: -4px !important;
+      right: -4px !important;
+      background: linear-gradient(
+        135deg,
+        $brand-red 0%,
+        $brand-red-dark 100%
+      ) !important;
+      color: white !important;
+      font-size: 0.65rem !important;
+      font-weight: 700 !important;
+      min-width: 20px !important;
+      height: 20px !important;
+      padding: 0 6px !important;
+      border-radius: 10px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      border: 2px solid white !important;
+      box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4) !important;
+      animation: pulse 2s infinite;
+    }
+
+    // sup elementi (my_wish_quantity için) için override
+    sup.my_wish_quantity {
+      position: absolute !important;
+      top: -4px !important;
+      right: -4px !important;
+      background: linear-gradient(
+        135deg,
+        $brand-red 0%,
+        $brand-red-dark 100%
+      ) !important;
+      color: white !important;
+      font-size: 0.65rem !important;
+      font-weight: 700 !important;
+      min-width: 20px !important;
+      height: 20px !important;
+      padding: 0 6px !important;
+      border-radius: 10px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      border: 2px solid white !important;
+      box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4) !important;
+      animation: pulse 2s infinite;
+      vertical-align: baseline !important;
+    }
+
+    // Wishlist icon için ::before ve ::after pseudo-element'leri temizle
+    &::before,
+    &::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    // Wishlist içindeki tüm pseudo-element'leri temizle
+    *,
+    *::before,
+    *::after {
+      list-style: none !important;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  .header-icon-link {
+    color: $text-dark;
+    font-size: 1.3rem;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 50% !important;
+    background: $bg-light !important;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: rgba($brand-red, 0.1) !important;
+      color: $brand-red !important;
+      transform: translateY(-2px);
+      text-decoration: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    > i {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 1.3rem !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+    }
+  }
+
+  // User dropdown - Custom (Apps olmadan)
+  .dropdown {
+    position: relative;
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px) !important;
+      right: 0 !important;
+      left: auto !important;
+      min-width: 200px;
+      background: white;
+      border: 1px solid $border-color;
+      border-radius: 12px;
+      box-shadow: $shadow-lg;
+      padding: 8px 0;
+      z-index: 1050;
+      animation: fadeInUp 0.2s ease;
+      transform-origin: top right !important;
+
+      &.show {
+        display: block;
+      }
+    }
+  }
+
+  // Dropdown divider için stil
+  .dropdown-divider {
+    margin: 8px 0 !important;
+    border-color: $border-color !important;
+    border-top: 1px solid $border-color !important;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Profile Dropdown */
+.dropdown-menu {
+  .dropdown-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    color: $text-dark;
+    background: $bg-light;
+    font-size: 0.9rem;
+    text-align: left !important;
+  }
+
+  .dropdown-item {
+    padding: 10px 16px;
+    color: $text-dark;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: rgba($brand-red, 0.08);
+      color: $brand-red;
+      text-decoration: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    i {
+      width: 16px;
+      text-align: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    // Cart link'i için özel hizalama
+    &[href*="/shop/cart"],
+    &:has(.fa-shopping-cart) {
+      text-align: left !important;
+      justify-content: flex-start !important;
+      padding-left: 16px !important;
+    }
+  }
+
+  .dropdown-divider {
+    margin: 8px 0;
+    border-color: $border-color;
+  }
+}
+
+/* ==========================================
+   4. MEGA MENU - ODOO NATIVE STRUCTURE - YAN YANA
+   ========================================== */
+.polis-mega-menu {
+  position: relative;
+  background: white;
+  border-bottom: 1px solid $border-color;
+  overflow: visible !important;
+
+  .container {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  // Odoo'nun navbar-nav class'ı için stil - YAN YANA
+  .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    position: relative;
+  }
+
+  // Odoo'nun nav-item class'ı için stil
+  .nav-item {
+    position: relative;
+    flex-shrink: 0;
+
+    // Mega menu için nav-item positioning - parent olarak relative
+    &.dropdown {
+      position: relative !important;
+    }
+
+    &.position-static {
+      position: static !important;
+    }
+
+    &:hover {
+      > .nav-link {
+        color: $brand-red !important;
+
+        &::after {
+          width: 100%;
+        }
+      }
+
+      > .dropdown-menu {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+      }
+
+      > .o_mega_menu {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+      }
+    }
+  }
+
+  // Odoo'nun nav-link class'ı için stil
+  .nav-link {
+    display: block;
+    padding: 16px 18px;
+    color: $text-dark !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    position: relative;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    &:hover,
+    &:focus,
+    &:active {
+      text-decoration: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, $brand-red, $brand-gold);
+      transition: width 0.3s ease;
+      border-radius: 2px 2px 0 0;
+    }
+  }
+
+  // Normal Dropdown Menu
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: auto;
+    min-width: 260px;
+    background: white;
+    border: none;
+    border-top: 3px solid $brand-red;
+    border-radius: 0 0 12px 12px;
+    box-shadow: $shadow-md;
+    padding: 12px 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+    z-index: 1040;
+
+    .dropdown-item {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      color: $text-dark;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none !important;
+      border: none !important;
+      box-shadow: none !important;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background: rgba($brand-red, 0.08);
+        color: $brand-red;
+        padding-left: 25px;
+        text-decoration: none !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      i {
+        width: 16px;
+        text-align: center;
+        opacity: 0.7;
+      }
+    }
+  }
+
+  // Dropdown toggle ok ikonunu kaldır
+  .dropdown-toggle::after,
+  .nav-link.dropdown-toggle::after,
+  .nav-link[data-bs-toggle="dropdown"]::after {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   4.1 ODOO MEGA MENU STYLING
+   ========================================== */
+.polis-mega-menu {
+  .o_mega_menu {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    transform: translateY(8px) !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    background: white !important;
+    border: none !important;
+    border-top: 3px solid $brand-red !important;
+    box-shadow: $shadow-md !important;
+    padding: 40px 20px !important;
+    margin: 0 !important;
+    margin-left: calc((100% - 100vw) / 2) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.3s ease !important;
+    z-index: 1040 !important;
+
+    // Hover durumunda transform düzeltmesi
+    .nav-item:hover > & {
+      transform: translateY(0) !important;
+    }
+
+    * {
+      border: none !important;
+    }
+
+    // Mega menu başlıklar
+    h5,
+    h6,
+    .h5,
+    .h6 {
+      font-size: 0.95rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px !important;
+      padding-bottom: 10px !important;
+      border: none !important;
+      border-bottom: 2px solid $brand-red !important;
+      color: $text-dark !important;
+
+      a {
+        color: $text-dark !important;
+        transition: color 0.2s;
+        text-decoration: none !important;
+        border: none !important;
+
+        &:hover {
+          color: $brand-red !important;
+        }
+      }
+    }
+
+    // Mega menu linkler
+    a {
+      color: $text-muted !important;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: all 0.2s;
+      text-decoration: none !important;
+      padding: 8px 0;
+      display: block;
+      border: none !important;
+
+      &:hover {
+        color: $brand-red !important;
+        padding-left: 5px;
+      }
+    }
+
+    // Liste stilleri
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border: none !important;
+
+      li {
+        border: none !important;
+      }
+    }
+
+    // Row ve column
+    .row {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      border: none !important;
+      margin: 0 -15px !important;
+    }
+
+    [class*="col-"] {
+      border: none !important;
+      padding: 0 15px !important;
+      flex: 0 0 auto !important;
+    }
+
+    .col-lg-3,
+    .col-md-3,
+    .col-sm-6,
+    .col-6 {
+      flex: 0 0 25% !important;
+      max-width: 25% !important;
+    }
+
+    // Social media icons
+    .s_social_media,
+    .social-icons,
+    .o_social_media {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      gap: 12px !important;
+      align-items: center !important;
+      padding: 10px 0 !important;
+
+      a {
+        display: inline-flex !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: auto !important;
+
+        img {
+          width: 36px !important;
+          height: 36px !important;
+          display: block !important;
+          border-radius: 50%;
+          transition: transform 0.2s;
+
+          &:hover {
+            transform: scale(1.1);
+          }
+        }
+
+        i,
+        .fa {
+          font-size: 1.5rem !important;
+          width: auto !important;
+          display: inline-block !important;
+        }
+      }
+    }
+
+    // Image grid
+    .o_grid,
+    .s_image_gallery,
+    [class*="s_logo"] {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 15px !important;
+      align-items: center !important;
+
+      img {
+        max-width: 120px !important;
+        height: auto !important;
+        display: block !important;
+        transition: transform 0.2s;
+
+        &:hover {
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================
+   5. KAYAN YAZI - SONSUZ DÖNGÜ
+   ========================================== */
+.polis-marquee-banner {
+  background: linear-gradient(135deg, $bg-dark 0%, #16213e 100%);
+  color: white;
+  overflow: hidden;
+  padding: 12px 0;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: linear-gradient(90deg, $bg-dark, transparent);
+  }
+
+  &::after {
+    right: 0;
+    background: linear-gradient(-90deg, $bg-dark, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 40s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-content {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 70px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    i {
+      color: $brand-red;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.polis-marquee-banner:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ==========================================
+   6. MOBİL HEADER
+   ========================================== */
+.polis-mobile-header {
+  background: white;
+  box-shadow: $shadow-sm;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+
+  .mobile-top-row {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
+    align-items: center;
+    padding: 12px 0;
+  }
+
+  .mobile-logo {
+    grid-column: 1 !important;
+    justify-self: start !important;
+    text-align: left !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    *,
+    > *,
+    a,
+    div,
+    span,
+    .navbar-brand,
+    [class*="brand"],
+    [data-name],
+    [data-oe-expression] {
+      text-align: left !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: auto !important;
+      max-width: 100% !important;
+    }
+
+    img {
+      max-height: 42px;
+      width: auto;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  .mobile-actions {
+    grid-column: 3 !important;
+    justify-self: end !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    // Odoo cart link stilleri
+    .o_wsale_my_cart,
+    a[href*="/shop/cart"] {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 50% !important;
+      background: $bg-light !important;
+      color: $text-dark !important;
+      position: relative !important;
+
+      .my_cart_quantity {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        background: $brand-red !important;
+        color: white !important;
+        font-size: 0.6rem;
+        font-weight: 700;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+      }
+    }
+  }
+
+  .mobile-menu-toggle {
+    background: $bg-light;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba($brand-red, 0.1);
+    }
+
+    .hamburger-line {
+      width: 24px;
+      height: 2px;
+      background: $text-dark;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+  }
+
+  .mobile-search-row {
+    padding-bottom: 12px;
+  }
+
+  .mobile-search-form {
+    display: flex !important;
+    align-items: center !important;
+    border: 2px solid $border-color;
+    border-radius: 12px;
+    overflow: hidden;
+    background: $bg-light;
+
+    input {
+      flex: 1 1 auto !important;
+      border: none;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      background: transparent;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    button {
+      background: $brand-red;
+      border: none;
+      color: white;
+      padding: 12px 16px;
+      cursor: pointer;
+      flex-shrink: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+  }
+}
+
+/* Offcanvas Menü */
+#top_menu_collapse_mobile {
+  width: 320px;
+
+  .offcanvas-header {
+    background: linear-gradient(135deg, $brand-red 0%, $brand-red-dark 100%);
+    color: white;
+    padding: 16px 20px;
+
+    .offcanvas-title {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .btn-close {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  .offcanvas-body {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden !important;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    overflow-x: hidden !important;
+  }
+
+  .mobile-nav-item {
+    border-bottom: 1px solid $border-color;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 14px 20px;
+    color: $text-dark;
+    font-weight: 500;
+    font-size: 0.95rem;
+
+    &:hover {
+      background: rgba($brand-red, 0.05);
+      color: $brand-red;
+    }
+  }
+
+  .mobile-footer-info {
+    padding: 20px;
+    border-top: 1px solid $border-color;
+    margin-top: auto;
+    background: $bg-light;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      color: $text-dark;
+      font-weight: 500;
+
+      i {
+        font-size: 1.1rem;
+        color: $brand-red;
+      }
+    }
+
+    .mobile-whatsapp-link {
+      background: #25d366;
+      color: white !important;
+      border-radius: 10px;
+      padding: 14px 16px;
+      justify-content: center;
+      margin-top: 12px;
+
+      i {
+        color: white;
+      }
+    }
+  }
+
+  // Mobil dropdown
+  .dropdown > a {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+
+    &::after {
+      content: "\f107" !important;
+      font-family: "FontAwesome" !important;
+      font-size: 0.75rem !important;
+      transition: transform 0.3s !important;
+    }
+  }
+
+  .dropdown.show > a::after {
+    transform: rotate(180deg) !important;
+  }
+
+  .dropdown-menu,
+  .o_mega_menu {
+    display: none;
+    position: static !important;
+    width: 100% !important;
+    border: none !important;
+    border-left: 3px solid $brand-red !important;
+    background: #f9f9f9 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+
+    &.show {
+      display: block !important;
+    }
+  }
+
+  .dropdown-menu {
+    padding: 5px 0 !important;
+
+    .dropdown-item,
+    a {
+      display: block !important;
+      padding: 10px 25px !important;
+      color: #666 !important;
+      font-size: 0.9rem !important;
+      border: none !important;
+      background: transparent !important;
+
+      &:hover {
+        background: rgba($brand-red, 0.05) !important;
+        color: $brand-red !important;
+      }
+    }
+  }
+
+  .o_mega_menu {
+    padding: 15px !important;
+    background: white !important;
+    border-left: none !important;
+    border-top: 2px solid $brand-red !important;
+
+    * {
+      border: none !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    h5,
+    h6,
+    .h5,
+    .h6 {
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      color: $text-dark !important;
+      padding: 8px 0 !important;
+      margin: 10px 0 5px !important;
+      border-bottom: 1px solid $brand-red !important;
+    }
+
+    a {
+      display: block !important;
+      padding: 6px 10px !important;
+      color: #666 !important;
+      font-size: 0.85rem !important;
+      text-decoration: none !important;
+
+      &:hover {
+        color: $brand-red !important;
+      }
+    }
+
+    ul {
+      padding: 0 !important;
+      margin: 0 !important;
+      list-style: none !important;
+    }
+
+    .row,
+    [class*="col"] {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 10px 0 !important;
+    }
+
+    img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+  }
+}
+
+/* ==========================================
+   7. RESPONSIVE
+   ========================================== */
+@media (max-width: 1400px) {
+  .polis-mega-menu .nav-link {
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+
+  .polis-search-form {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .polis-mega-menu .nav-link {
+    padding: 14px 12px;
+    font-size: 0.8rem;
+  }
+
+  .polis-search-form {
+    max-width: 360px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .polis-topbar,
+  .polis-sticky-wrapper {
+    display: none !important;
+  }
+
+  .polis-mega-menu .o_mega_menu {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   8. ERİŞİLEBİLİRLİK
+   ========================================== */
+.o_header_polis {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid $brand-red;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polis-marquee-banner .marquee-track {
+    animation: none;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   SIMPLE HEADER STYLES
+   ========================================== */
+.o_custom_header_simple {
+  .custom-topbar {
+    background: linear-gradient(
+      135deg,
+      $brand-red 0%,
+      $brand-red-dark 100%
+    ) !important;
+  }
+
+  .custom-main-header {
+    .input-group {
+      max-width: 500px;
+      margin: 0 auto;
+
+      .form-control {
+        border-radius: 24px 0 0 24px;
+        border: 2px solid $border-color;
+        border-right: none;
+        padding: 12px 20px;
+
+        &:focus {
+          border-color: $brand-red;
+          box-shadow: 0 0 0 4px rgba($brand-red, 0.1);
+        }
+      }
+
+      .btn-primary {
+        border-radius: 0 24px 24px 0;
+        background: linear-gradient(
+          135deg,
+          $brand-red 0%,
+          $brand-red-dark 100%
+        );
+        border: none;
+        padding: 12px 24px;
+      }
+    }
+  }
+
+  .navbar {
+    border-top: 1px solid $border-color;
+
+    .navbar-nav {
+      .nav-link {
+        font-weight: 600;
+        color: $text-dark !important;
+        padding: 12px 20px;
+        transition: color 0.3s;
+
+        &:hover {
+          color: $brand-red !important;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================
+   CRITICAL FIXES - HIGH SPECIFICITY OVERRIDE
+   Cache sorunları için ekstra specificity
+   ========================================== */
+
+// 1. WISHLIST NOKTA SORUNU - sup.my_wish_quantity override
+.o_header_polis .header-icons .o_wish_icon sup.my_wish_quantity,
+.o_header_polis .header-icons a[href*="/shop/wishlist"] sup.my_wish_quantity,
+.o_header_polis .o_wsale_my_wish sup.my_wish_quantity {
+  position: absolute !important;
+  top: -4px !important;
+  right: -4px !important;
+  background: linear-gradient(135deg, #e63946 0%, #c1121f 100%) !important;
+  color: white !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  border: 2px solid white !important;
+  box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4) !important;
+  vertical-align: baseline !important;
+}
+
+// 2. WISHLIST COUNTER - Görünür yap
+.o_header_polis .header-icons .o_wish_icon .my_wish_quantity:not(:empty),
+.o_header_polis
+  .header-icons
+  a[href*="/shop/wishlist"]
+  .my_wish_quantity:not(:empty) {
+  display: flex !important;
+}
+
+// 3. PROFILE DROPDOWN CART - Hizalama düzeltmesi
+.o_header_polis .header-icons .dropdown-menu .dropdown-item[href*="/shop/cart"],
+.o_header_polis .dropdown-menu .dropdown-item[href*="/shop/cart"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 16px !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+
+  i {
+    width: 16px !important;
+    text-align: center !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: rgba(230, 57, 70, 0.08) !important;
+    color: #e63946 !important;
+  }
+}
+
+// 4. MEGA MENU - Desktop positioning fix
+@media (min-width: 992px) {
+  .o_header_polis .polis-mega-menu .nav-item.dropdown {
+    position: relative !important;
+  }
+
+  .o_header_polis .polis-mega-menu .nav-item.dropdown .o_mega_menu {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    transform: translateY(8px) !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    background: white !important;
+    border: none !important;
+    border-top: 3px solid #e63946 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+    padding: 40px 20px !important;
+    margin: 0 !important;
+    margin-left: calc((100% - 100vw) / 2) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.3s ease !important;
+    z-index: 1040 !important;
+  }
+
+  .o_header_polis .polis-mega-menu .nav-item.dropdown:hover .o_mega_menu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+  }
+}
+
+// 5. Wishlist için ::before pseudo-element temizliği
+.o_header_polis .header-icons .o_wish_icon::before,
+.o_header_polis .header-icons .o_wish_icon::after,
+.o_header_polis .header-icons a[href*="/shop/wishlist"]::before,
+.o_header_polis .header-icons a[href*="/shop/wishlist"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+// 6. Wishlist içindeki sup için varsayılan stil temizliği
+.o_header_polis .header-icons .o_wish_icon sup,
+.o_header_polis .header-icons a[href*="/shop/wishlist"] sup {
+  position: absolute !important;
+  top: -4px !important;
+  right: -4px !important;
+  background: linear-gradient(135deg, #e63946 0%, #c1121f 100%) !important;
+  color: white !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  border: 2px solid white !important;
+  box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4) !important;
+  vertical-align: baseline !important;
+}
+
+/* ==========================================
+   ULTIMATE FIX - V2 - 2026-01-14
+   Ultra-high specificity overrides
+   ========================================== */
+
+// ====================================
+// FIX 1: WISHLIST (KALP) İKONU YANINDAKI NOKTA
+// Sorun: li.o_wsale_my_wish elementi varsayılan list-style marker gösteriyor
+// ====================================
+header.o_header_polis .header-icons li.o_wsale_my_wish,
+.o_header_polis .header-icons li.o_wsale_my_wish,
+.o_header_polis li.o_wsale_my_wish,
+li.o_wsale_my_wish,
+.header-icons .o_wsale_my_wish {
+  list-style: none !important;
+  list-style-type: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  // Pseudo-element'leri tamamen kaldır
+  &::before,
+  &::after {
+    content: none !important;
+    display: none !important;
+    list-style: none !important;
+  }
+
+  // İçindeki link'e stil uygula
+  > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 50% !important;
+    background: #f8f9fa !important;
+    color: #1d3557 !important;
+    position: relative !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+      background: rgba(230, 57, 70, 0.1) !important;
+      color: #e63946 !important;
+    }
+
+    // Kalp ikonu için düzeltme
+    i.fa-heart {
+      font-size: 1.3rem !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+  }
+}
+
+// ====================================
+// FIX 2: WISHLIST COUNTER - Görünür ve düzgün stillendirme
+// Sorun: sup.my_wish_quantity elementi düzgün görünmüyor
+// ====================================
+header.o_header_polis .header-icons li.o_wsale_my_wish sup.my_wish_quantity,
+.o_header_polis .header-icons li.o_wsale_my_wish sup.my_wish_quantity,
+.o_header_polis .header-icons .o_wsale_my_wish sup.my_wish_quantity,
+.header-icons li.o_wsale_my_wish a sup.my_wish_quantity,
+li.o_wsale_my_wish sup.my_wish_quantity,
+.o_wsale_my_wish sup.my_wish_quantity,
+sup.my_wish_quantity {
+  position: absolute !important;
+  top: -4px !important;
+  right: -4px !important;
+  background: linear-gradient(135deg, #e63946 0%, #c1121f 100%) !important;
+  color: white !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  border: 2px solid white !important;
+  box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4) !important;
+  vertical-align: baseline !important;
+  z-index: 10 !important;
+  transform: none !important;
+
+  // Boş değilse göster
+  &:not(:empty) {
+    display: flex !important;
+  }
+}
+
+// ====================================
+// FIX 3: PROFILE DROPDOWN CART HİZALAMASI
+// Sorun: Cart satırı diğer item'lardan farklı hover davranışı gösteriyor
+// ====================================
+header.o_header_polis .dropdown-menu li,
+.o_header_polis .dropdown-menu li,
+.o_header_polis .header-icons .dropdown-menu li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  &::before,
+  &::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+header.o_header_polis .dropdown-menu .dropdown-item,
+.o_header_polis .dropdown-menu .dropdown-item,
+.o_header_polis .header-icons .dropdown-menu .dropdown-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 16px !important;
+  color: #1d3557 !important;
+  font-size: 0.9rem !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  border: none !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+  transition: all 0.2s ease !important;
+
+  // İkon için sabit genişlik
+  i,
+  .fa {
+    width: 16px !important;
+    text-align: center !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: rgba(230, 57, 70, 0.08) !important;
+    color: #e63946 !important;
+    text-decoration: none !important;
+  }
+}
+
+// Cart item özel düzeltme (href="/shop/cart" için)
+header.o_header_polis .dropdown-menu .dropdown-item[href="/shop/cart"],
+header.o_header_polis .dropdown-menu .dropdown-item[href*="/shop/cart"],
+.o_header_polis .dropdown-menu .dropdown-item[href="/shop/cart"],
+.o_header_polis .dropdown-menu .dropdown-item[href*="/shop/cart"],
+.dropdown-menu a.dropdown-item[href*="cart"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 16px !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+
+  i.fa-shopping-cart {
+    width: 16px !important;
+    margin-right: 0 !important;
+  }
+}
+
+// ====================================
+// FIX 4: MEGA MENU DESKTOP KONUMLANDIRMA
+// Sorun: Mega menu parent menüsünün altında düzgün hizalanmıyor
+// ====================================
+@media (min-width: 992px) {
+  // nav-item için relative positioning
+  header.o_header_polis .polis-mega-menu .navbar-nav .nav-item,
+  header.o_header_polis .polis-mega-menu ul.navbar-nav > li.nav-item,
+  .o_header_polis .polis-mega-menu .navbar-nav .nav-item,
+  .polis-mega-menu .navbar-nav .nav-item {
+    position: relative !important;
+  }
+
+  // Mega menu dropdown - başlangıç durumu
+  header.o_header_polis .polis-mega-menu .nav-item .o_mega_menu,
+  header.o_header_polis .polis-mega-menu .nav-item.dropdown .o_mega_menu,
+  .o_header_polis .polis-mega-menu .nav-item .o_mega_menu,
+  .polis-mega-menu .nav-item .o_mega_menu,
+  .polis-mega-menu .o_mega_menu {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(10px) !important;
+    width: 100vw !important;
+    max-width: 1200px !important;
+    background: white !important;
+    border: none !important;
+    border-top: 3px solid #e63946 !important;
+    border-radius: 0 0 12px 12px !important;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15) !important;
+    padding: 30px !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
+    z-index: 1050 !important;
+  }
+
+  // Mega menu hover durumu - görünür yap
+  header.o_header_polis .polis-mega-menu .nav-item:hover > .o_mega_menu,
+  header.o_header_polis
+    .polis-mega-menu
+    .nav-item.dropdown:hover
+    > .o_mega_menu,
+  .o_header_polis .polis-mega-menu .nav-item:hover > .o_mega_menu,
+  .polis-mega-menu .nav-item:hover > .o_mega_menu,
+  .polis-mega-menu .nav-item.dropdown:hover > .o_mega_menu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(-50%) translateY(0) !important;
+  }
+
+  // Normal dropdown menu için de aynı fix
+  header.o_header_polis
+    .polis-mega-menu
+    .nav-item
+    .dropdown-menu:not(.o_mega_menu),
+  .o_header_polis .polis-mega-menu .nav-item .dropdown-menu:not(.o_mega_menu),
+  .polis-mega-menu .nav-item .dropdown-menu:not(.o_mega_menu) {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 220px !important;
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) !important;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
+    z-index: 1050 !important;
+  }
+
+  header.o_header_polis
+    .polis-mega-menu
+    .nav-item:hover
+    > .dropdown-menu:not(.o_mega_menu),
+  .o_header_polis
+    .polis-mega-menu
+    .nav-item:hover
+    > .dropdown-menu:not(.o_mega_menu),
+  .polis-mega-menu .nav-item:hover > .dropdown-menu:not(.o_mega_menu) {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+  }
+}
+
+// ====================================
+// FIX 5: HEADER-ICONS GENEL LİSTE STİLİ
+// Tüm li elementlerinin list marker'larını kaldır
+// ====================================
+header.o_header_polis .header-icons,
+.o_header_polis .header-icons,
+.header-icons {
+  list-style: none !important;
+
+  li,
+  > li,
+  > * {
+    list-style: none !important;
+    list-style-type: none !important;
+
+    &::before,
+    &::marker {
+      content: none !important;
+      display: none !important;
+    }
+  }
+}
+
+// ====================================
+// FIX 6: GLOBAL UL/LI RESET (scoped to header)
+// Header içindeki tüm listelerde marker kaldır
+// ====================================
+header.o_header_polis ul,
+header.o_header_polis ol,
+.o_header_polis ul,
+.o_header_polis ol {
+  list-style: none !important;
+
+  li {
+    list-style: none !important;
+    list-style-type: none !important;
+
+    &::before {
+      content: none !important;
+      display: none !important;
+    }
+
+    &::marker {
+      content: none !important;
+      display: none !important;
+      font-size: 0 !important;
+      color: transparent !important;
+    }
+  }
+}
+
+// ====================================
+// FIX 8: DROPDOWN ITEM HİZALAMA
+// Tüm dropdown item'ları aynı hizaya getir
+// ====================================
+
+// GENEL SELECTOR - tüm header dropdown'ları için
+header .dropdown-menu,
+.o_header_polis .dropdown-menu,
+header.o_header_polis .dropdown-menu,
+.header-icons .dropdown-menu {
+  min-width: 200px !important;
+  padding: 8px 0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid #eee !important;
+  overflow: visible !important;
+
+  // Tüm li elementleri için reset
+  li {
+    list-style: none !important;
+    display: block !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  // Dropdown item - HER BİRİ İÇİN AYNI STİL
+  .dropdown-item,
+  a.dropdown-item,
+  li > a.dropdown-item,
+  li > a[href="/my/home"],
+  li > a[href="/shop/cart"],
+  li > a[href*="logout"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding: 10px 16px !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    color: #333 !important;
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+
+    // İkon stilleri - TÜM İKONLAR AYNI
+    i,
+    .fa,
+    i.fa,
+    i.fa-user,
+    i.fa-shopping-cart,
+    i.fa-sign-out {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 20px !important;
+      min-width: 20px !important;
+      max-width: 20px !important;
+      flex-shrink: 0 !important;
+      text-align: center !important;
+      font-size: 1rem !important;
+      line-height: 1 !important;
+      margin-right: 10px !important;
+    }
+
+    // Hover efekti - HEPSİ AYNI (My Account, Cart, Logout)
+    &:hover,
+    &:focus,
+    &:active {
+      background: rgba(230, 57, 70, 0.08) !important;
+      color: #e63946 !important;
+      padding-left: 20px !important;
+      text-decoration: none !important;
+      border-radius: 0 !important;
+
+      // Hover'da icon da aynı renk
+      i {
+        color: #e63946 !important;
+      }
+    }
+  }
+
+  // Dropdown header
+  .dropdown-header,
+  h6.dropdown-header {
+    display: block !important;
+    padding: 12px 16px !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    color: #333 !important;
+    border-bottom: 1px solid #eee !important;
+    background: transparent !important;
+    margin: 0 !important;
+  }
+
+  // Divider
+  .dropdown-divider,
+  hr.dropdown-divider {
+    margin: 8px 0 !important;
+    border-color: #eee !important;
+    opacity: 1 !important;
+  }
+}
+
+// ====================================
+// FIX 9: MEGA MENU DESKTOP FULL-WIDTH
+// Mega menu full-width ve doğru konumlandırma
+// ====================================
+@media (min-width: 992px) {
+  .polis-mega-menu {
+    position: relative !important;
+
+    // Nav container için static position
+    .navbar-nav,
+    #top_menu {
+      position: static !important;
+    }
+
+    // Her nav-item için relative position (normal dropdown için)
+    .nav-item {
+      position: relative !important;
+
+      // Mega menu öğeleri için static (full-width için)
+      &.position-static,
+      &:has(> .o_mega_menu) {
+        position: static !important;
+      }
+    }
+
+    // Mega menu dropdown - full-width
+    .o_mega_menu {
+      display: none !important;
+      position: absolute !important;
+      top: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      min-width: 100% !important;
+      max-width: none !important;
+      transform: none !important;
+      background: white !important;
+      border: none !important;
+      border-top: 3px solid #d32f2f !important;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+      padding: 30px 15px !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transition: opacity 0.25s ease, visibility 0.25s ease !important;
+      z-index: 1040 !important;
+    }
+
+    // Hover ile mega menu aç
+    .nav-item:hover > .o_mega_menu,
+    .nav-item.show > .o_mega_menu {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    // Normal dropdown (mega olmayan)
+    .dropdown-menu:not(.o_mega_menu) {
+      display: none !important;
+      position: absolute !important;
+      top: 100% !important;
+      left: 0 !important;
+      min-width: 220px !important;
+      background: white !important;
+      border: none !important;
+      border-top: 3px solid #d32f2f !important;
+      border-radius: 0 0 8px 8px !important;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12) !important;
+      padding: 8px 0 !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transform: translateY(8px) !important;
+      transition: all 0.25s ease !important;
+      z-index: 1040 !important;
+    }
+
+    .nav-item:hover > .dropdown-menu:not(.o_mega_menu),
+    .nav-item.show > .dropdown-menu:not(.o_mega_menu) {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: translateY(0) !important;
+    }
+  }
+}
+
+// ====================================
+// FIX 10: STICKY PLACEHOLDER
+// Sayfa zıplamasını önlemek için placeholder
+// ====================================
+.sticky-placeholder {
+  width: 100% !important;
+  display: none !important;
+}

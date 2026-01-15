@@ -92,34 +92,31 @@
                                         <t t-set="_icon" t-value="True"/>
                                     </t>
                                     
-                                    <!-- 3. PROFILE - Custom dropdown (Apps olmadan) -->
+                                    <!-- 3. PROFILE - Custom dropdown (Apps olmadan) - CLICK ILE AÇILIR -->
                                     <t t-if="website.is_public_user()">
                                         <a href="/web/login" class="header-icon-link d-flex align-items-center justify-content-center" aria-label="Giriş Yap">
-                                            <i class="fa fa-user-o"></i>
+                                            <i class="fa fa-user-circle"></i>
                                         </a>
                                     </t>
                                     <t t-else="">
                                         <div class="dropdown">
-                                            <a href="#" class="header-icon-link d-flex align-items-center justify-content-center dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="fa fa-user"></i>
-                                            </a>
+                                            <button type="button" class="header-icon-link d-flex align-items-center justify-content-center dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Kullanıcı Menüsü">
+                                                <i class="fa fa-user-circle"></i>
+                                            </button>
                                             <ul class="dropdown-menu dropdown-menu-end">
                                                 <li>
-                                                    <h6 class="dropdown-header">
-                                                        <t t-esc="request.env.user.name"/>
-                                                    </h6>
-                                                </li>
-                                                <li>
-                                                    <hr class="dropdown-divider"/>
-                                                </li>
-                                                <li>
                                                     <a class="dropdown-item" href="/my/home">
-                                                        <i class="fa fa-user fa-fw me-2"></i>My Account
+                                                        <i class="fa fa-user"></i><span>My Account</span>
                                                     </a>
                                                 </li>
                                                 <li>
                                                     <a class="dropdown-item" href="/shop/cart">
-                                                        <i class="fa fa-shopping-cart fa-fw me-2"></i>Cart
+                                                        <i class="fa fa-shopping-cart"></i><span>Cart</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="/my/orders">
+                                                        <i class="fa fa-list-alt"></i><span>Siparişlerim</span>
                                                     </a>
                                                 </li>
                                                 <li>
@@ -127,7 +124,7 @@
                                                 </li>
                                                 <li>
                                                     <a class="dropdown-item" href="/web/session/logout?redirect=/">
-                                                        <i class="fa fa-sign-out fa-fw me-2"></i>Logout
+                                                        <i class="fa fa-sign-out"></i><span>Logout</span>
                                                     </a>
                                                 </li>
                                             </ul>

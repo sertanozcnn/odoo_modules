@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Website Custom Header Footer',
-    'version': '18.0.2.0.2',
+    'version': '18.0.2.0.3',
     'category': 'Website',
     'summary': 'Özel Header ve Footer Template\'leri - Odoo Native Uyumlu',
     'description': """
@@ -49,11 +49,12 @@
     ],
     'assets': {
         'web.assets_frontend': [
-            'website_custom_templates/static/src/css/custom_header.scss',
-            'website_custom_templates/static/src/css/custom_footer.scss',
-            'website_custom_templates/static/src/js/sticky_header.js',
+            '/website_custom_templates/static/src/css/custom_header.scss',
+            '/website_custom_templates/static/src/css/custom_footer.scss',
+            '/website_custom_templates/static/src/js/sticky_header.js',
         ],
     },
+
     'installable': True,
     'application': False,
     'auto_install': False,

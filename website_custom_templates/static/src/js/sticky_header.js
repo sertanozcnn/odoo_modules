@@ -23,27 +23,39 @@ const safeExtendWidget = (widgetName, newSelector, methodOverrides = {}) => {
 };
 
 // NavBar widget'ını custom header için devre dışı bırak
-safeExtendWidget("NavBar", ".o_main_navbar:not(.o_header_polis .o_main_navbar)");
+safeExtendWidget(
+  "NavBar",
+  ".o_main_navbar:not(.o_header_polis .o_main_navbar)"
+);
 
 // WebsiteNavbar widget'ını custom header için devre dışı bırak
-safeExtendWidget("WebsiteNavbar", "#oe_main_menu_navbar:not(.o_header_polis #oe_main_menu_navbar)");
+safeExtendWidget(
+  "WebsiteNavbar",
+  "#oe_main_menu_navbar:not(.o_header_polis #oe_main_menu_navbar)"
+);
 
 // MenuWebsiteMegaMenu widget'ını custom header için devre dışı bırak
-safeExtendWidget("MenuWebsiteMegaMenu", "#top_menu:not(.o_header_polis #top_menu)");
+safeExtendWidget(
+  "MenuWebsiteMegaMenu",
+  "#top_menu:not(.o_header_polis #top_menu)"
+);
 
 // StandardWebsiteNavbar widget'ını custom header için devre dışı bırak
-// _updateActiveMenuLinks hatasını önlemek için method override ekliyoruz
 safeExtendWidget("StandardWebsiteNavbar", "header:not(.o_header_polis)", {
   _updateActiveMenuLinks: function () {
-    // Güvenli versiyon - element yoksa hata vermez
     try {
-      const menuLinks = this.el?.querySelectorAll?.(".nav-link, .dropdown-item");
+      const menuLinks = this.el?.querySelectorAll?.(
+        ".nav-link, .dropdown-item"
+      );
       if (!menuLinks) return;
-      
+
       menuLinks.forEach((link) => {
         if (link && link.classList) {
           link.classList.remove("active");
-          if (link.href && window.location.href.includes(link.getAttribute("href"))) {
+          if (
+            link.href &&
+            window.location.href.includes(link.getAttribute("href"))
+          ) {
             link.classList.add("active");
           }
         }
@@ -55,30 +67,28 @@ safeExtendWidget("StandardWebsiteNavbar", "header:not(.o_header_polis)", {
 });
 
 /**
- * Polis Header Sticky ve Menü Yönetimi
- * Odoo 18 standartlarına uyumlu, hata vermeyen temiz yapı.
+ * Polis Header - Basit ve Çalışan Çözüm
+ * - Mega Menu: Basit hover ile açılır/kapanır
+ * - Profile Dropdown: Bootstrap native click ile çalışır
+ * - Website Editor: Menüler açık kalır
  */
 publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
   selector: "header#top.o_header_polis",
 
   start: function () {
     this._super.apply(this, arguments);
-    console.log(
-      "[PolisHeader] Widget started on:",
-      this.el,
-      "Element ID:",
-      this.el.id
-    );
+    console.log("[PolisHeader] Widget started");
+
     this._destroyBootstrapDropdowns();
     this._cleanupOdooEvents();
     this._initStickyHeader();
     this._setupDesktopMenu();
+    this._setupProfileDropdown(); // Profile dropdown için CLICK (HOVER değil)
     this._setupMobileMenu();
   },
 
   /**
    * Bootstrap Dropdown instance'larını destroy et (sadece menü için)
-   * Profile, cart gibi dropdown'ları korur
    */
   _destroyBootstrapDropdowns: function () {
     const megaMenuContainer = this.el.querySelector(".polis-mega-menu");
@@ -93,13 +103,6 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
         const instance = window.bootstrap.Dropdown.getInstance(toggle);
         if (instance) {
           instance.dispose();
-        }
-      }
-
-      if (window.$ && $(toggle).length) {
-        const $toggle = $(toggle);
-        if ($toggle.data("bs.dropdown")) {
-          $toggle.dropdown("dispose");
         }
       }
 
@@ -132,13 +135,12 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
   },
 
   /**
-   * Desktop Mega Menü - Hover ile açılma
+   * Desktop Mega Menü - HOVER ile açılma (basit)
    */
   _setupDesktopMenu: function () {
     const desktopMenu = this.el.querySelector(".polis-mega-menu");
     if (!desktopMenu) return;
 
-    // nav-item'ları bul (Odoo structure)
     const navItems = desktopMenu.querySelectorAll(".nav-item.dropdown");
 
     navItems.forEach((item) => {
@@ -148,6 +150,7 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
       );
 
       if (link && menu) {
+        // Link click - preventDefault
         link.addEventListener("click", (e) => {
           const href = link.getAttribute("href");
           if (!href || href === "#" || href === "javascript:void(0)") {
@@ -156,13 +159,63 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
           }
         });
 
+        // Basit hover - açma
         item.addEventListener("mouseenter", () => {
           menu.classList.add("show");
         });
 
+        // Basit hover - kapatma
         item.addEventListener("mouseleave", () => {
           menu.classList.remove("show");
         });
+      }
+    });
+  },
+
+  /**
+   * Profile Dropdown - Sadece CLICK ile açılma (HOVER YOK)
+   * Bootstrap native dropdown davranışını kullan
+   * KRİTİK: Hover event'leri tamamen devre dışı
+   */
+  _setupProfileDropdown: function () {
+    const headerIcons = this.el.querySelector(".header-icons");
+    if (!headerIcons) return;
+
+    const profileDropdown = headerIcons.querySelector(".dropdown");
+    if (!profileDropdown) return;
+
+    const dropdownToggle = profileDropdown.querySelector(".dropdown-toggle");
+    const dropdownMenu = profileDropdown.querySelector(".dropdown-menu");
+
+    if (!dropdownToggle || !dropdownMenu) return;
+
+    console.log("[PolisHeader] Profile dropdown - Click only mode active");
+
+    // KRİTİK: Tüm hover event'lerini engelle
+    profileDropdown.addEventListener("mouseenter", (e) => {
+      e.stopPropagation();
+      // Hover ile açılma YOK
+    });
+
+    profileDropdown.addEventListener("mouseleave", (e) => {
+      e.stopPropagation();
+      // Hover ile kapanma YOK
+    });
+
+    dropdownMenu.addEventListener("mouseenter", (e) => {
+      e.stopPropagation();
+    });
+
+    dropdownMenu.addEventListener("mouseleave", (e) => {
+      e.stopPropagation();
+    });
+
+    // Bootstrap native click davranışını koru (data-bs-toggle="dropdown" zaten var)
+    // Dropdown dışına tıklanınca kapat
+    document.addEventListener("click", (e) => {
+      if (!profileDropdown.contains(e.target)) {
+        dropdownMenu.classList.remove("show");
+        dropdownToggle.setAttribute("aria-expanded", "false");
       }
     });
   },
@@ -172,8 +225,6 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
    */
   _initStickyHeader: function () {
     const self = this;
-
-    // Sticky wrapper'ı bul
     const stickyWrapper = self.el.querySelector("#polis_sticky_header");
     if (!stickyWrapper) {
       console.warn(
@@ -182,17 +233,8 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
       return;
     }
 
-    // Topbar ve Marquee'yi bul (header içinde)
     const topbar = self.el.querySelector(".polis-topbar");
     const marquee = self.el.querySelector(".polis-marquee-banner");
-
-    console.log("[PolisHeader] Sticky header initialized:", {
-      wrapper: !!stickyWrapper,
-      topbar: !!topbar,
-      topbarHeight: topbar ? topbar.offsetHeight : 0,
-      marquee: !!marquee,
-      marqueeHeight: marquee ? marquee.offsetHeight : 0,
-    });
 
     // Placeholder oluştur
     const placeholder = document.createElement("div");
@@ -205,7 +247,6 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
       let threshold = 0;
       if (topbar) threshold += topbar.offsetHeight;
       if (marquee) threshold += marquee.offsetHeight;
-      console.log("[PolisHeader] Scroll threshold:", threshold);
       return threshold;
     };
 
@@ -216,9 +257,7 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
       const threshold = getScrollThreshold();
 
       if (scrollTop > threshold) {
-        // Sticky aktif et
         if (!stickyWrapper.classList.contains("is-fixed")) {
-          console.log("[PolisHeader] Activating sticky header");
           placeholder.style.height = stickyWrapper.offsetHeight + "px";
           placeholder.style.display = "block";
           stickyWrapper.classList.add("is-fixed");
@@ -231,21 +270,15 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
           stickyWrapper.style.zIndex = "1030";
         }
 
-        // Topbar gizle
         if (topbar && topbar.style.display !== "none") {
-          console.log("[PolisHeader] Hiding topbar");
           topbar.style.display = "none";
         }
 
-        // Marquee gizle
         if (marquee && marquee.style.display !== "none") {
-          console.log("[PolisHeader] Hiding marquee");
           marquee.style.display = "none";
         }
       } else {
-        // Sticky deaktif et
         if (stickyWrapper.classList.contains("is-fixed")) {
-          console.log("[PolisHeader] Deactivating sticky header");
           stickyWrapper.classList.remove("is-fixed");
           placeholder.style.display = "none";
 
@@ -257,24 +290,17 @@ publicWidget.registry.PolisHeaderSticky = publicWidget.Widget.extend({
           stickyWrapper.style.zIndex = "";
         }
 
-        // Topbar göster
         if (topbar && topbar.style.display === "none") {
-          console.log("[PolisHeader] Showing topbar");
           topbar.style.display = "";
         }
 
-        // Marquee göster
         if (marquee && marquee.style.display === "none") {
-          console.log("[PolisHeader] Showing marquee");
           marquee.style.display = "";
         }
       }
     };
 
-    // Scroll listener'ı ekle
     window.addEventListener("scroll", handleScroll, { passive: true });
-
-    // İlk load'da kontrol et
     handleScroll();
   },
 

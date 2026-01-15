@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Website Custom Header Footer</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #1d3557;
+        }
+        h1, h2, h3 {
+            color: #e63946;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li::before {
+            content: "✓ ";
+            color: #25d366;
+            font-weight: bold;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📦 Website Custom Header Footer</h1>
+    <p><span class="badge">Odoo 18</span> Özelleştirilmiş Header ve Footer Template'leri</p>
+    
+    <h2>🚀 Özellikler</h2>
+    <ul class="feature-list">
+        <li>Modern ve şık header tasarımı</li>
+        <li>Sticky header (scroll'da sabitlenme)</li>
+        <li>Mega Menu (4 kolon) ve Normal Dropdown desteği</li>
+        <li>Modern footer tasarımı</li>
+        <li>Responsive (Mobil uyumlu)</li>
+        <li>Düzenlenebilir alanlar</li>
+        <li>Odoo Native Cart/Wishlist widget'ları ile tam uyumlu</li>
+        <li>Smooth animasyonlar</li>
+        <li>Erişilebilirlik (Accessibility) desteği</li>
+    </ul>
+    
+    <h2>🔗 Odoo Native Yapılar</h2>
+    <ul class="feature-list">
+        <li>website_sale.header_cart_link (Sepet)</li>
+        <li>website_sale_wishlist.header_wishlist_link (Wishlist)</li>
+        <li>portal.user_dropdown (Kullanıcı menüsü)</li>
+        <li>website.submenu (Mega menü)</li>
+    </ul>
+    
+    <h2>📖 Kurulum</h2>
+    <ol>
+        <li>Modülü yükleyin</li>
+        <li>Website → Customize → Header bölümünden "Custom Header Polis" seçin</li>
+        <li>Footer için "Custom Footer" seçin</li>
+    </ol>
+    
+    <p><strong>NOT:</strong> Modül aktifken sepet ve wishlist tam olarak çalışır.</p>
+</body>
+</html>
